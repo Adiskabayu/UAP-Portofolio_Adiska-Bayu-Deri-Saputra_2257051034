@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Portfolio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+  background: linear-gradient(-45deg,#0f172a,#1e3a8a,#111827,#1e293b);
+  background-size:400% 400%;
+  animation:gradient 10s ease infinite;
+}
+@keyframes gradient{
+0%{background-position:0%}
+50%{background-position:100%}
+100%{background-position:0%}
+}
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+</style>
+</head>
+
+<body class="text-white">
+
+<canvas id="bg"></canvas>
+
+<nav class="flex justify-between items-center p-5 bg-black/30 backdrop-blur fixed w-full top-0 z-50">
+
+<h1 class="font-bold text-xl">Adiska-Domain</h1>
+
+<div class="hidden md:flex gap-6">
+<a href="index.html" class="text-blue-400">🏠 Home</a>
+<a href="about.html" class="hover:text-blue-400">👤 About</a>
+<a href="skills.html" class="hover:text-blue-400">⚡ Skills</a>
+<a href="project.html" class="hover:text-blue-400">📁 Project</a>
+<a href="contact.html" class="hover:text-blue-400">✉ Contact</a>
+</div>
+
+<button onclick="toggleDark()" 
+class="hidden md:block px-3 py-1 bg-blue-500 rounded">
+🌙
+</button>
+
+<button onclick="toggleMenu()" 
+class="text-xl px-3 py-1 bg-blue-500 rounded hover:bg-blue-600 transition">
+☰
+</button>
+</nav>
+
+<div id="mobileMenu" class="hidden bg-black/80 p-5 mt-16 text-center">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="skills.html">Skills</a>
+<a href="project.html">Project</a>
+<a href="contact.html">Contact</a>
+</div>
+
+<section class="h-screen flex flex-col justify-center items-center text-center px-5">
+
+<h1 class="text-5xl font-bold reveal opacity-0 translate-y-10 transition duration-700">
+Haiii, Saya <span class="text-blue-400">Adiska Bayu Deri Saputra</span>
+</h1>
+
+<p id="typing" class="mt-4 text-gray-300 text-xl"></p>
+
+<p class="mt-4 text-gray-300 text-lg">
+Saya fokus membuat website modern dan interaktif
+</p>
+
+<div class="mt-6 flex gap-4">
+<a href="project.html" 
+class="px-6 py-2 bg-blue-500 rounded hover:scale-110 transition">
+Lihat Project
+</a>
+
+<a href="contact.html" 
+class="px-6 py-2 border border-white rounded hover:bg-white hover:text-black transition">
+Hubungi Saya
+</a>
+</div>
+
+</section>
+
+<section class="py-20 text-center max-w-2xl mx-auto reveal opacity-0 translate-y-10 transition duration-700">
+
+<h2 class="text-3xl font-bold mb-4">Tentang Saya</h2>
+
+<p class="text-gray-300">
+Saya adalah mahasiswa yang memiliki minat di bidang end development.
+Saya senang membuat tampilan website yang modern, responsif, dan interaktif.
+</p>
+
+</section>
+
+<section class="py-20 text-center">
+
+<h2 class="text-3xl font-bold mb-10">Skills</h2>
+
+<div class="flex justify-center gap-6 flex-wrap">
+
+<div class="bg-white/10 p-4 rounded hover:scale-110 transition">HTML</div>
+<div class="bg-white/10 p-4 rounded hover:scale-110 transition">CSS</div>
+<div class="bg-white/10 p-4 rounded hover:scale-110 transition">JavaScript</div>
+
+</div>
+
+</section>
+
+<section class="py-20 text-center">
+
+<h2 class="text-3xl font-bold mb-10">Project Saya</h2>
+
+<div class="grid md:grid-cols-3 gap-6 px-10">
+
+<div class="bg-white/10 p-5 rounded hover:scale-105 transition">
+Website Portfolio
+</div>
+
+<div class="bg-white/10 p-5 rounded hover:scale-105 transition">
+Website Peminjaman
+</div>
+
+<div class="bg-white/10 p-5 rounded hover:scale-105 transition">
+Website Game
+</div>
+
+</div>
+
+<a href="project.html" class="mt-6 inline-block text-blue-400">
+Lihat Semua →
+</a>
+
+</section>
+
+<section class="py-20 text-center">
+
+<h2 class="text-3xl mb-4">Tertarik bekerja sama?</h2>
+
+<a href="contact.html" 
+class="px-6 py-2 bg-blue-500 rounded hover:scale-110 transition">
+Hubungi Saya
+</a>
+
+</section>
+
+<script src="js/script.js"></script>
+
+<script>
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<50;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2,
+dx:(Math.random()-0.5),
+dy:(Math.random()-0.5)
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle="#3b82f6";
+ctx.fill();
+
+p.x+=p.dx;
+p.y+=p.dy;
+
+if(p.x<0||p.x>canvas.width) p.dx*=-1;
+if(p.y<0||p.y>canvas.height) p.dy*=-1;
+});
+
+requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
